@@ -9,9 +9,7 @@ URL = "/api/v1/itens"
 def test_cria_item_com_papel_editor(
     client: TestClient, gerar_token: Callable[..., str], auth: Callable[[str], dict[str, str]]
 ) -> None:
-    resposta = client.post(
-        URL, json={"nome": "Notebook"}, headers=auth(gerar_token(["Editor"]))
-    )
+    resposta = client.post(URL, json={"nome": "Notebook"}, headers=auth(gerar_token(["Editor"])))
 
     assert resposta.status_code == 201
     assert resposta.json()["criado_por"] == "usuario-123"
@@ -83,9 +81,7 @@ def test_lista_itens_com_paginacao(
 def test_retorna_422_quando_page_size_excede_o_maximo(
     client: TestClient, gerar_token: Callable[..., str], auth: Callable[[str], dict[str, str]]
 ) -> None:
-    resposta = client.get(
-        URL, params={"page_size": 101}, headers=auth(gerar_token(["Leitor"]))
-    )
+    resposta = client.get(URL, params={"page_size": 101}, headers=auth(gerar_token(["Leitor"])))
 
     assert resposta.status_code == 422
 
